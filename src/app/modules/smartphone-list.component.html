@@ -1,0 +1,60 @@
+<div class="smartphone-list-container">
+  <button class="add-smartphone-btn" title="Add Smartphone">+</button>
+  <h2 class="title">Smartphone List</h2>
+  <div class="smartphone-horizontal-list">
+    <div *ngFor="let phone of filteredSmartphones" class="smartphone-horizontal-card" (click)="selectedPhone = phone">
+      <img [src]="getImageSrc(phone.imageUrl)" [alt]="phone.brand + ' ' + phone.model" width="80" />
+      <div class="smartphone-main">
+        <span class="brand">{{ phone.brand }}</span>
+        <span class="model">{{ phone.model }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="selectedPhone" class="smartphone-details-modal">
+    <div class="modal-backdrop" (click)="selectedPhone = null; editingPhone = null"></div>
+    <div class="modal-content">
+      <button class="close-btn" (click)="selectedPhone = null; editingPhone = null">&times;</button>
+      <ng-container *ngIf="!editingPhone; else editForm">
+        <img [src]="getImageSrc(selectedPhone.imageUrl)" [alt]="selectedPhone.brand + ' ' + selectedPhone.model" width="120" />
+        <h3>{{ selectedPhone.brand }} {{ selectedPhone.model }}</h3>
+        <ul>
+          <li><strong>Price:</strong> {{ selectedPhone.price }} dt</li>
+          <li><strong>Storage:</strong> {{ selectedPhone.storageGb }}</li>
+          <li><strong>Operating System:</strong> {{ selectedPhone.operatingSystem }}</li>
+          <li><strong>RAM:</strong> {{ selectedPhone.ram }}</li>
+          <li><strong>Battery:</strong> {{ selectedPhone.battery }}</li>
+          <li><strong>Connectivity:</strong> {{ selectedPhone.connectivity }}</li>
+        </ul>
+        <div class="card-actions">
+          <button class="btn-edit" (click)="onEdit(selectedPhone)">Edit</button>
+          <button class="btn-delete" (click)="onDelete(selectedPhone.id)">Delete</button>
+        </div>
+      </ng-container>
+      <ng-template #editForm>
+        <form (ngSubmit)="onSaveEdit()">
+          <h3>Edit Smartphone</h3>
+          <ng-container *ngIf="editingPhone">
+            <label>Brand: <input [(ngModel)]="editingPhone.brand" name="brand" required /></label><br />
+            <label>Model: <input [(ngModel)]="editingPhone.model" name="model" required /></label><br />
+            <label>Price: <input type="number" [(ngModel)]="editingPhone.price" name="price" required /></label><br />
+            <label>Storage: <input [(ngModel)]="editingPhone.storageGb" name="storageGb" required /></label><br />
+            <label>Operating System: <input [(ngModel)]="editingPhone.operatingSystem" name="operatingSystem" required /></label><br />
+            <label>RAM: <input [(ngModel)]="editingPhone.ram" name="ram" required /></label><br />
+            <label>Battery: <input [(ngModel)]="editingPhone.battery" name="battery" required /></label><br />
+            <label>Connectivity: <input [(ngModel)]="editingPhone.connectivity" name="connectivity" required /></label><br />
+            <label>Image URL: <input [(ngModel)]="editingPhone.imageUrl" name="imageUrl" required /></label><br />
+            <label>Import Image: <input type="file" (change)="onImageSelected($event)" accept="image/*" /></label><br />
+            <div *ngIf="editingPhone.imageUrl">
+              <img [src]="getImageSrc(editingPhone.imageUrl)" alt="Preview" width="100" style="margin-top:8px;" />
+            </div>
+          </ng-container>
+          <div class="card-actions">
+            <button class="btn-edit" type="submit">Save</button>
+            <button class="btn-delete" type="button" (click)="onCancelEdit()">Cancel</button>
+          </div>
+        </form>
+      </ng-template>
+    </div>
+  </div>
+</div>

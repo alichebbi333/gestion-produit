@@ -1,0 +1,17 @@
+<div *ngIf="smartphone; else notFound">
+  <h2>{{ smartphone.brand }} {{ smartphone.model }}</h2>
+  <img [src]="smartphone.imageUrl" [alt]="smartphone.brand + ' ' + smartphone.model" width="200" />
+  <ul>
+    <li><strong>Price:</strong> {{ smartphone.price }} dt</li>
+    <li><strong>Storage:</strong> {{ smartphone.storageGb }}</li>
+    <li><strong>Operating System:</strong> {{ smartphone.operatingSystem }}</li>
+    <li><strong>RAM:</strong> {{ smartphone.ram }}</li>
+    <li><strong>Battery:</strong> {{ smartphone.battery }}</li>
+    <li><strong>Connectivity:</strong> {{ smartphone.connectivity }}</li>
+  </ul>
+  <button (click)="goBack()">Back</button>
+</div>
+<ng-template #notFound>
+  <p>Smartphone not found.</p>
+  <button (click)="goBack()">Back</button>
+</ng-template>

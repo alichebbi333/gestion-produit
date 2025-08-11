@@ -1,0 +1,28 @@
+<div class="client-smartphones-wrapper">
+  <h2 class="client-title">Smartphones</h2>
+  <div class="client-list">
+    <div *ngFor="let phone of smartphones" class="client-card" (click)="selectedPhone = phone">
+      <img [src]="getImageSrc(phone.imageUrl)" [alt]="phone.brand + ' ' + phone.model" width="80" />
+      <div class="client-main">
+        <span class="client-brand">{{ phone.brand }}</span>
+        <span class="client-model">{{ phone.model }}</span>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="selectedPhone" class="client-details-modal">
+    <div class="client-modal-backdrop" (click)="selectedPhone = null"></div>
+    <div class="client-modal-content">
+      <button class="client-close-btn" (click)="selectedPhone = null">&times;</button>
+      <img [src]="getImageSrc(selectedPhone.imageUrl)" [alt]="selectedPhone.brand + ' ' + selectedPhone.model" width="120" />
+      <h3>{{ selectedPhone.brand }} {{ selectedPhone.model }}</h3>
+      <ul>
+        <li><strong>Price:</strong> {{ selectedPhone.price }} dt</li>
+        <li><strong>Storage:</strong> {{ selectedPhone.storageGb }}</li>
+        <li><strong>Operating System:</strong> {{ selectedPhone.operatingSystem }}</li>
+        <li><strong>RAM:</strong> {{ selectedPhone.ram }}</li>
+        <li><strong>Battery:</strong> {{ selectedPhone.battery }}</li>
+        <li><strong>Connectivity:</strong> {{ selectedPhone.connectivity }}</li>
+      </ul>
+    </div>
+  </div>
+</div>

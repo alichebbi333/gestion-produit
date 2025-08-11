@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="navbar-title">BestPhones</div>
+  <form class="search-form" (submit)="$event.preventDefault();">
+    <input type="text" placeholder="Search phones..." [(ngModel)]="searchTerm" name="searchTerm" />
+    <button type="button" (click)="onSearchInputChange(searchTerm)">Search</button>
+  </form>
+  <div class="navbar-links">
+    <ng-container *ngIf="!isAdmin">
+      <a routerLink="/admin-login" class="admin-link">
+        <button class="admin-login-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;"><path d="M12 17a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm6-7V7a6 6 0 1 0-12 0v3a4 4 0 0 0-2 3.465V18a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-4.535A4 4 0 0 0 18 10zm-8-3a4 4 0 1 1 8 0v3H6V7zm10 11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-4.535A2 2 0 0 1 8 13h8a2 2 0 0 1 2 2.465V18z" fill="#fff"/></svg>
+          <span style="vertical-align: middle;">Admin Login</span>
+        </button>
+      </a>
+    </ng-container>
+    <ng-container *ngIf="isAdmin">
+      <button class="admin-login-btn" (click)="logout()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 6px;"><path d="M16 13v-2H7V7l-5 5 5 5v-4h9z" fill="#fff"/></svg>
+        <span style="vertical-align: middle;">Logout</span>
+      </button>
+    </ng-container>
+  </div>
+</nav>

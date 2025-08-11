@@ -7,4 +7,11 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'gestion-produit';
+  searchTerm: string = '';
+  searchedTerm: string = '';
+
+  onSearch(term: string) {
+    this.searchedTerm = term;
+    this.searchTerm = term;
+  }
 }

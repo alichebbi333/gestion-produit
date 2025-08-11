@@ -1,0 +1,146 @@
+<div class="add-smartphone-wrapper">
+  <h2 class="add-title">Add a New Smartphone</h2>
+  <form [formGroup]="smartphoneForm" (ngSubmit)="onSave()" class="add-form">
+    <div class="form-row">
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">📱</span>
+          <label for="brand">Brand</label>
+          <input 
+            id="brand" 
+            formControlName="brand" 
+            [class.error]="hasError('brand')"
+          />
+        </div>
+        <div *ngIf="hasError('brand')" class="input-error">
+          {{ getErrorMessage('brand') }}
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">🔤</span>
+          <label for="model">Model</label>
+          <input 
+            id="model" 
+            formControlName="model"
+            [class.error]="hasError('model')"
+          />
+        </div>
+        <div *ngIf="hasError('model')" class="input-error">
+          {{ getErrorMessage('model') }}
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">💲</span>
+          <label for="price">Price</label>
+          <input 
+            id="price" 
+            type="number" 
+            formControlName="price"
+            [class.error]="hasError('price')"
+          />
+        </div>
+        <div *ngIf="hasError('price')" class="input-error">
+          {{ getErrorMessage('price') }}
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">💾</span>
+          <label for="storageGb">Storage</label>
+          <input 
+            id="storageGb" 
+            formControlName="storageGb"
+            [class.error]="hasError('storageGb')"
+          />
+        </div>
+        <div *ngIf="hasError('storageGb')" class="input-error">
+          {{ getErrorMessage('storageGb') }}
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">🖥️</span>
+          <label for="operatingSystem">Operating System</label>
+          <input 
+            id="operatingSystem" 
+            formControlName="operatingSystem"
+            [class.error]="hasError('operatingSystem')"
+          />
+        </div>
+        <div *ngIf="hasError('operatingSystem')" class="input-error">
+          {{ getErrorMessage('operatingSystem') }}
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">🧠</span>
+          <label for="ram">RAM</label>
+          <input 
+            id="ram" 
+            formControlName="ram"
+            [class.error]="hasError('ram')"
+          />
+        </div>
+        <div *ngIf="hasError('ram')" class="input-error">
+          {{ getErrorMessage('ram') }}
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">🔋</span>
+          <label for="battery">Battery</label>
+          <input 
+            id="battery" 
+            formControlName="battery"
+            [class.error]="hasError('battery')"
+          />
+        </div>
+        <div *ngIf="hasError('battery')" class="input-error">
+          {{ getErrorMessage('battery') }}
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="floating-label">
+          <span class="icon">📶</span>
+          <label for="connectivity">Connectivity</label>
+          <input 
+            id="connectivity" 
+            formControlName="connectivity"
+            [class.error]="hasError('connectivity')"
+          />
+        </div>
+        <div *ngIf="hasError('connectivity')" class="input-error">
+          {{ getErrorMessage('connectivity') }}
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group image-upload-group">
+        <label class="image-label">
+          <span class="icon">🖼️</span>
+          <input type="file" (change)="onImageSelected($event)" accept="image/*" />
+          <span>Upload Image</span>
+        </label>
+        <div class="image-preview" *ngIf="selectedImageUrl">
+          <img [src]="selectedImageUrl" alt="Preview" />
+        </div>
+      </div>
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" >Save</button>
+    </div>
+  </form>
+</div>
